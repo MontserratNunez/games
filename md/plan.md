@@ -46,6 +46,8 @@ La página raíz (`index.html`) funciona como menú para elegir entre los juegos
 
 ### Convenciones
 
+- **Diseño:** simple, en blanco y negro y, donde se pueda, dibujado con caracteres ASCII (sin emojis ni imágenes). Vale para el menú y todos los juegos.
+
 - Nombres de carpetas y archivos en **minúsculas**, sin espacios ni acentos (GitHub Pages distingue mayúsculas de minúsculas).
 - Cada juego tiene su propio `index.html`, así la URL queda limpia: `https://usuario.github.io/repo/sokoban/`.
 - Todas las rutas son **relativas** (`./game.js`, `../index.html`), nunca absolutas (`/game.js`), porque el sitio vive dentro de una subcarpeta del dominio de GitHub Pages.
@@ -76,7 +78,7 @@ Cada juego se considera terminado cuando cumple su "versión mínima" (ver abajo
 
 ### Fase 2 — Diseño
 - [ ] Agregar CSS al menú principal (tarjetas por juego, título, descripción corta).
-- [ ] Unificar colores y tipografía entre juegos (opcional: un `comun.css` en la raíz).
+- [ ] Unificar tipografía entre juegos, manteniendo blanco y negro (opcional: un `comun.css` en la raíz).
 - [ ] Adaptar a pantallas de celular donde tenga sentido (controles táctiles).
 
 ### Fase 3 — Pulido
