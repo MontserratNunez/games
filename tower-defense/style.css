@@ -1,0 +1,6 @@
+#marcador, #aviso { font-weight: bold; }
+
+canvas {
+  width: min(576px, 100%);
+  touch-action: manipulation;
+}

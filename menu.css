@@ -1,0 +1,38 @@
+body { padding-top: 48px; }
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  max-width: 800px;
+  margin: 16px auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjetas a {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--tinta);
+  text-decoration: none;
+}
+
+.tarjetas a:hover,
+.tarjetas a:focus-visible {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.tarjetas pre {
+  display: inline-block;
+  margin: 0;
+  text-align: left;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.tarjetas h2 { margin: 8px 0 4px; font-size: 1.1rem; }
+
+.tarjetas p { margin: 0; }

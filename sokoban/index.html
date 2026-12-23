@@ -4,9 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sokoban</title>
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../tema.js"></script>
 </head>
 <body>
   <a href="../index.html">&lt;- Volver al menú</a>
   <h1>Sokoban</h1>
+  <p>Empuja las cajas $ hasta los objetivos. Muévete con las flechas, WASD o los botones.</p>
+  <p>@ tú | $ caja | . objetivo | * caja en objetivo | # pared</p>
+
+  <p id="marcador"></p>
+  <pre id="tablero" aria-label="Tablero"></pre>
+  <p id="aviso" aria-live="polite"></p>
+
+  <div id="controles">
+    <button data-mover="arriba" aria-label="Arriba">^</button>
+    <div>
+      <button data-mover="izquierda" aria-label="Izquierda">&lt;</button>
+      <button data-mover="abajo" aria-label="Abajo">v</button>
+      <button data-mover="derecha" aria-label="Derecha">&gt;</button>
+    </div>
+  </div>
+
+  <p>
+    <button id="deshacer">Deshacer (Z)</button>
+    <button id="reiniciar">Reiniciar (R)</button>
+    <button id="siguiente" hidden>Siguiente nivel (Enter)</button>
+  </p>
+
+  <script src="levels.js" defer></script>
+  <script src="game.js" defer></script>
 </body>
 </html>

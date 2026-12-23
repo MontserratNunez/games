@@ -12,7 +12,10 @@ La página raíz (`index.html`) funciona como menú para elegir entre los juegos
 
 ```
 /
-├── index.html              ← menú principal (al inicio solo HTML, sin CSS)
+├── index.html              ← menú principal
+├── menu.css                ← estilos del menú
+├── comun.css               ← estilos compartidos (modo oscuro y claro)
+├── tema.js                 ← cambio de tema, oscuro por defecto
 ├── plan.md                 ← este documento
 ├── README.md               ← descripción breve del proyecto
 ├── .nojekyll               ← evita que GitHub Pages procese el sitio con Jekyll
@@ -77,9 +80,10 @@ La página raíz (`index.html`) funciona como menú para elegir entre los juegos
 Cada juego se considera terminado cuando cumple su "versión mínima" (ver abajo). Las mejoras se dejan para después.
 
 ### Fase 2 — Diseño
-- [ ] Agregar CSS al menú principal (tarjetas por juego, título, descripción corta).
-- [ ] Unificar tipografía entre juegos, manteniendo blanco y negro (opcional: un `comun.css` en la raíz).
-- [ ] Adaptar a pantallas de celular donde tenga sentido (controles táctiles).
+- [x] Agregar CSS al menú principal (tarjetas por juego, título, descripción corta).
+- [x] Unificar tipografía entre juegos con `comun.css`, en blanco y negro.
+- [x] Adaptar a pantallas de celular donde tenga sentido (controles táctiles).
+- [x] Modo oscuro por defecto, con botón para cambiar a claro (`tema.js`, se guarda en `comun.tema`).
 
 ### Fase 3 — Pulido
 - [ ] Récords guardados en `localStorage`.

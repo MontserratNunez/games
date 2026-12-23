@@ -1,0 +1,8 @@
+#marcador, #aviso { font-weight: bold; }
+
+canvas {
+  width: min(600px, 100%, 70vh);
+  background: #000; /* la oscuridad es negra en los dos temas */
+  cursor: none; /* el personaje @ hace de cursor */
+  touch-action: none; /* evita que el dedo desplace la página */
+}

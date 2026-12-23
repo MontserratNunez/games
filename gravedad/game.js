@@ -111,7 +111,7 @@ function metros() {
 
 function texto(contenido, x, y, tamano, alineacion = 'center') {
   ctx.font = `bold ${tamano}px monospace`;
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = COLORES.tinta;
   ctx.textAlign = alineacion;
   ctx.textBaseline = 'middle';
   ctx.fillText(contenido, x, y);
@@ -122,7 +122,7 @@ function dibujarSuperficie(y) {
   ctx.font = 'bold 18px monospace';
   const paso = ctx.measureText('=- ').width;
   const inicio = -(recorrido % paso);
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = COLORES.tinta;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('=- '.repeat(Math.ceil(canvas.width / paso) + 2), inicio, y);
@@ -147,11 +147,11 @@ function dibujarObstaculo(o) {
 }
 
 function dibujarPantalla(titulo, detalle, etiquetaBoton) {
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = COLORES.fondo;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  texto(titulo, canvas.width / 2, 90, 36);
-  texto(detalle, canvas.width / 2, 155, 20);
-  texto(`[ ${etiquetaBoton} ]`, canvas.width / 2, 230, 22);
+  texto(titulo, canvas.width / 2, 80, 52);
+  texto(detalle, canvas.width / 2, 155, 27);
+  texto(`[ ${etiquetaBoton} ]`, canvas.width / 2, 240, 32);
 }
 
 function dibujar() {
@@ -160,7 +160,7 @@ function dibujar() {
   dibujarSuperficie(PISO + 10);
   obstaculos.forEach(dibujarObstaculo);
   dibujarJugador();
-  texto(`Distancia: ${metros()} m`, 12, 22, 20, 'left');
+  texto(`Distancia: ${metros()} m`, 12, 22, 28, 'left');
 
   if (estado === 'inicio') dibujarPantalla('¿Listo?', 'Espacio, clic o toque: invertir gravedad', 'Jugar');
   if (estado === 'fin') dibujarPantalla('Fin del juego', `Distancia: ${metros()} m`, 'Reiniciar');
@@ -176,7 +176,10 @@ function bucle(tiempo) {
   requestAnimationFrame(bucle);
 }
 
-canvas.addEventListener('pointerdown', (evento) => {
+// Con el dedo vale tocar cualquier parte de la pantalla; con mouse, solo el juego
+document.addEventListener('pointerdown', (evento) => {
+  if (evento.target.closest('a, button')) return;
+  if (evento.pointerType !== 'touch' && evento.target !== canvas) return;
   evento.preventDefault();
   accion();
 });

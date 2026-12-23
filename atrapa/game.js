@@ -80,7 +80,7 @@ function actualizar(dt) {
   if (vidas <= 0) estado = 'fin';
 }
 
-function texto(contenido, x, y, tamano, color = '#000', alineacion = 'center') {
+function texto(contenido, x, y, tamano, color = COLORES.tinta, alineacion = 'center') {
   ctx.font = `bold ${tamano}px monospace`;
   ctx.fillStyle = color;
   ctx.textAlign = alineacion;
@@ -91,7 +91,7 @@ function texto(contenido, x, y, tamano, color = '#000', alineacion = 'center') {
 function dibujarCanasta() {
   const { x, y, ancho, alto } = canasta;
   ctx.font = 'bold 28px monospace';
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = COLORES.tinta;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   // el último argumento ajusta el dibujo al ancho real de la canasta
@@ -99,11 +99,11 @@ function dibujarCanasta() {
 }
 
 function dibujarPantalla(titulo, detalle, etiquetaBoton) {
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = COLORES.fondo;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   texto(titulo, canvas.width / 2, 240, 40);
   texto(detalle, canvas.width / 2, 310, 22);
-  ctx.strokeStyle = '#000';
+  ctx.strokeStyle = COLORES.tinta;
   ctx.lineWidth = 2;
   ctx.strokeRect(boton.x, boton.y, boton.ancho, boton.alto);
   texto(`[ ${etiquetaBoton} ]`, canvas.width / 2, boton.y + boton.alto / 2, 22);
@@ -118,8 +118,8 @@ function dibujar() {
   }
   dibujarCanasta();
 
-  texto(`Puntos: ${puntaje}`, 14, 26, 22, '#000', 'left');
-  texto(`Vidas: ${'<3 '.repeat(Math.max(vidas, 0)).trim()}`, canvas.width - 14, 26, 22, '#000', 'right');
+  texto(`Puntos: ${puntaje}`, 14, 26, 22, COLORES.tinta, 'left');
+  texto(`Vidas: ${'<3 '.repeat(Math.max(vidas, 0)).trim()}`, canvas.width - 14, 26, 22, COLORES.tinta, 'right');
 
   if (estado === 'inicio') dibujarPantalla('¿Listo?', 'Fruta o @ & Q: +1  Bomba *: -1', 'Jugar');
   if (estado === 'fin') dibujarPantalla('Fin del juego', `Puntaje: ${puntaje}`, 'Reiniciar');

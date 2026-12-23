@@ -4,9 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Faro</title>
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../tema.js"></script>
 </head>
 <body>
   <a href="../index.html">&lt;- Volver al menú</a>
   <h1>Faro</h1>
+  <p>Encuentra la salida X sin tocar las paredes #. Haz clic (o pon el dedo) en S y muévete desde ahí.</p>
+
+  <p id="marcador"></p>
+  <canvas id="juego" width="600" height="600"></canvas>
+  <p id="aviso" aria-live="polite"></p>
+
+  <script src="game.js" defer></script>
 </body>
 </html>

@@ -4,15 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juegos en el navegador</title>
+  <link rel="stylesheet" href="comun.css">
+  <link rel="stylesheet" href="menu.css">
+  <script src="tema.js"></script>
 </head>
 <body>
   <h1>Juegos en el navegador</h1>
-  <ul>
-    <li><a href="./atrapa/index.html">Atrapa lo que cae</a></li>
-    <li><a href="./gravedad/index.html">Gravedad invertida</a></li>
-    <li><a href="./faro/index.html">Faro</a></li>
-    <li><a href="./sokoban/index.html">Sokoban</a></li>
-    <li><a href="./tower-defense/index.html">Tower defense</a></li>
+  <p>Elige un juego.</p>
+
+  <ul class="tarjetas">
+    <li><a href="./atrapa/index.html">
+      <pre aria-hidden="true">  @     *
+     o
+   \_____/</pre>
+      <h2>Atrapa lo que cae</h2>
+      <p>Recoge la fruta y esquiva las bombas.</p>
+    </a></li>
+    <li><a href="./gravedad/index.html">
+      <pre aria-hidden="true">=-=-=-=-=-=
+        ##
+   @    </pre>
+      <h2>Gravedad invertida</h2>
+      <p>Salta entre el piso y el techo.</p>
+    </a></li>
+    <li><a href="./faro/index.html">
+      <pre aria-hidden="true">##  .--.  ##
+   ( @  )
+##  '--'   X</pre>
+      <h2>Faro</h2>
+      <p>Cruza un laberinto a oscuras.</p>
+    </a></li>
+    <li><a href="./sokoban/index.html">
+      <pre aria-hidden="true">######
+#@ $.#
+######</pre>
+      <h2>Sokoban</h2>
+      <p>Empuja cada caja a su lugar.</p>
+    </a></li>
+    <li><a href="./tower-defense/index.html">
+      <pre aria-hidden="true">>..&amp;..&amp;..
+  T  * T
+.........X</pre>
+      <h2>Tower defense</h2>
+      <p>Frena las oleadas con torres.</p>
+    </a></li>
   </ul>
 </body>
 </html>
